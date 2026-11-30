@@ -135,6 +135,57 @@ p{margin:0}
 .close:hover{background:var(--hero-gold);color:#0B1D40}
 @media (max-width:760px){.panel{grid-template-columns:1fr;grid-template-rows:42% 1fr}.panel .body{padding:24px 20px 22px}}
 
+
+/* Timeline: three value groups on one vertical line that fills in gold as you scroll; each sub-item opens with + */
+.tl{padding-block:12px 96px}
+.tl .head{display:flex;flex-direction:column;gap:10px;margin-bottom:40px;max-width:64ch}
+.tl .head h2{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.1}
+.tl .head p{color:var(--muted)}
+.tl-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;align-items:start}
+.tl-rail{position:sticky;top:84px;display:flex;flex-direction:column;gap:6px}
+.tl-rail a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;text-decoration:none;color:var(--muted);font-weight:600;font-family:var(--display);font-size:15px;border:1px solid transparent;transition:background .3s,color .3s,border-color .3s}
+.tl-rail a i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:11px;border:1px solid var(--line);background:var(--surface);transition:background .3s,color .3s,border-color .3s}
+.tl-rail a.on{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:0 6px 18px rgba(11,29,64,.08)}
+.tl-rail a.on i{background:var(--gold);border-color:var(--gold);color:#fff}
+.tl-rail .xp{margin-top:12px;align-self:flex-start}
+.tl-list{list-style:none;margin:0;padding:0 0 0 44px;position:relative}
+.tl-list::before,.tl-fill{content:"";position:absolute;left:11px;top:8px;width:3px;border-radius:2px}
+.tl-list::before{bottom:8px;background:var(--line)}
+.tl-fill{height:0;background:linear-gradient(180deg,var(--gold),var(--hero-gold));transition:height .15s linear}
+.tl-group{position:relative;padding-bottom:44px;scroll-margin-top:84px}
+.tl-group:last-child{padding-bottom:0}
+.tl-g-head{position:relative;display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.tl-badge{position:absolute;left:-44px;top:0;width:26px;height:26px;border-radius:50%;background:var(--surface);border:3px solid var(--line);transition:border-color .4s,background .4s,transform .4s}
+.tl-group.lit .tl-badge{border-color:var(--gold);background:var(--gold);transform:scale(1.12)}
+.tl-g-head .eyebrow{font-size:11px}
+.tl-g-head h3{font-size:clamp(24px,3vw,32px);font-weight:700;line-height:1.1}
+.tl-g-head p{color:var(--muted);max-width:60ch}
+.tl-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.tl-item{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;transition:border-color .3s,box-shadow .3s}
+.tl-item::before{content:"";position:absolute;left:-38px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:border-color .4s,background .4s}
+.tl-item.lit::before{border-color:var(--gold);background:var(--gold-soft)}
+.tl-item.open{border-color:var(--gold);box-shadow:0 12px 28px rgba(11,29,64,.10)}
+.tl-q{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:18px 20px}
+.tl-q:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:16px}
+.tl-t{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.01em}
+.tl-s{grid-column:1;color:var(--muted);font-size:14.5px;line-height:1.45}
+.tl-pm{grid-column:2;grid-row:1 / span 2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:22px;line-height:1;color:var(--gold);transition:transform .45s var(--ease),background .3s,color .3s,border-color .3s}
+.tl-item.open .tl-pm{transform:rotate(45deg);background:var(--gold);border-color:var(--gold);color:#fff}
+.tl-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease),visibility 0s .5s;visibility:hidden}
+.tl-item.open .tl-a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .5s var(--ease),visibility 0s}
+.tl-a > div{overflow:hidden}
+.tl-a .in{padding:0 20px 20px;display:flex;flex-direction:column;gap:12px;border-top:1px dashed var(--line);margin:0 20px;padding:16px 0 20px}
+.tl-a p{max-width:66ch}
+.tl-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tl-tags li{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--gold-soft);color:var(--ink)}
+@media (max-width:860px){.tl-grid{grid-template-columns:1fr;gap:20px}
+  .tl-rail{position:sticky;top:56px;z-index:5;flex-direction:row;gap:6px;overflow-x:auto;background:var(--bg);padding:8px 0;margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-inline:max(16px, env(safe-area-inset-left, 0px));scrollbar-width:none}
+  .tl-rail::-webkit-scrollbar{display:none}
+  .tl-rail a{flex:none;padding:8px 12px;font-size:14px}.tl-rail a i{width:24px;height:24px}
+  .tl-rail .xp{display:none}
+  .tl-group{scroll-margin-top:120px}}
+@media (prefers-reduced-motion: reduce){.tl-fill,.tl-a,.tl-pm,.tl-badge{transition:none}}
+
 /* Closing */
 .closing{background:var(--navy);color:var(--on-navy)}
 .closing .wrap{padding-block:64px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
@@ -166,6 +217,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <a href="/profile/">Profile</a>
       <a href="/">My Story</a>
       <a href="#be" aria-current="page">Values</a>
+      <a href="#timeline">Timeline</a>
     </nav>
   </div>
 </header>
@@ -213,6 +265,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         </button>
       </div>
       <div class="dots" id="dots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
+    </div>
+  </section>
+
+
+  <section class="tl" id="timeline">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="eyebrow">Values in action</div>
+        <h2>A timeline of how I work</h2>
+        <p>Each value, and what it looks like in practice. Tap <b>+</b> to open a chapter.</p>
+      </div>
+      <div class="tl-grid">
+        <nav class="tl-rail" aria-label="Timeline sections"><a href="#tl-purposeful" data-g="0"><i>01</i>Be Purposeful</a><a href="#tl-positive" data-g="1"><i>02</i>Be Positive</a><a href="#tl-progressive" data-g="2"><i>03</i>Be Progressive</a><button class="btn xp" type="button" id="tl-xp">Expand all</button></nav>
+        <ol class="tl-list" id="tl-list"><span class="tl-fill" id="tl-fill" aria-hidden="true"></span><li class="tl-group" id="tl-purposeful"><div class="tl-g-head"><span class="tl-badge" aria-hidden="true"></span><span class="eyebrow">01 / 03</span><h3>Be Purposeful</h3><p>People first: the customers I serve and the colleagues I work beside.</p></div><ol class="tl-items"><li class="tl-item open"><button class="tl-q" type="button" aria-expanded="true"><span class="tl-t">Community Care</span><span class="tl-s">Looking after the people around me, at work and beyond the desk.</span><span class="tl-pm" aria-hidden="true">+</span></button><div class="tl-a"><div><div class="in"><p>Care starts with the people closest to the work. I share what I learn: self-learning guides and flip-card knowledge tests for fellow Retention Officers, simple product guides, and my own career story for colleagues wondering whether a change is still possible. On the retail floor I led and coached a team of 80, and I still believe a good team looks after each other first.</p><ul class="tl-tags"><li>Coaching & sharing knowledge</li><li>Led a team of 80</li><li>Peer self-learning guides</li></ul></div></div></div></li><li class="tl-item"><button class="tl-q" type="button" aria-expanded="false"><span class="tl-t">Diversity & Inclusion</span><span class="tl-s">Respect and patience are understood in every language.</span><span class="tl-pm" aria-hidden="true">+</span></button><div class="tl-a"><div><div class="in"><p>I have lived and worked across India, Qatar and the UAE, in teams and with customers from every corner of the world. Speaking six languages helps me meet people where they are, and has taught me that listening carefully matters more than any script.</p><ul class="tl-tags"><li>English · Hindi · Urdu</li><li>Gujarati · Malayalam · Arabic</li><li>Mumbai → Doha → Dubai → Sharjah</li></ul></div></div></div></li></ol></li><li class="tl-group" id="tl-positive"><div class="tl-g-head"><span class="tl-badge" aria-hidden="true"></span><span class="eyebrow">02 / 03</span><h3>Be Positive</h3><p>A calm, solution-first approach that turns a difficult moment into a kept relationship.</p></div><ol class="tl-items"><li class="tl-item open"><button class="tl-q" type="button" aria-expanded="true"><span class="tl-t">Strategies</span><span class="tl-s">Understand the trigger, match the product to the life, follow up.</span><span class="tl-pm" aria-hidden="true">+</span></button><div class="tl-a"><div><div class="in"><p>Every retention conversation follows the same discipline: find the real reason behind the request, offer what genuinely fits, and follow up until it is resolved. In banking that has meant Sharia-compliant Wakala deposits and E-Savings solutions, and earlier, balance transfers, easy payment plans, APR negotiation and fee waivers for card customers.</p><ul class="tl-tags"><li>Customer retention</li><li>CASA & Wakala deposits</li><li>Credit card retention</li></ul></div></div></div></li><li class="tl-item"><button class="tl-q" type="button" aria-expanded="false"><span class="tl-t">Initiatives</span><span class="tl-s">Tools I have built to help my team work better.</span><span class="tl-pm" aria-hidden="true">+</span></button><div class="tl-a"><div><div class="in"><p>Beyond the calls, I build practical tools: a daily Retention &amp; Attrition tracker with a KPI dashboard, a Disposition Master that simplifies 74 outcomes into 10 reporting groups, a product guide with a weekly fact-check, a customer segmentation map and a simple CRM-vs-ERP guide for call teams.</p><ul class="tl-tags"><li>Retention & Attrition tracker</li><li>Disposition Master</li><li>Product guide with weekly fact-check</li></ul></div></div></div></li><li class="tl-item"><button class="tl-q" type="button" aria-expanded="false"><span class="tl-t">The Bigger Picture</span><span class="tl-s">Every account that stays is a relationship someone chose to keep.</span><span class="tl-pm" aria-hidden="true">+</span></button><div class="tl-a"><div><div class="in"><p>Retention is not only about numbers. Each kept relationship protects a family's banking, a salary, a savings plan, and a little more trust in the people behind the counter. From building an e-commerce division from zero to 5.5M AED in annual sales, to my work in banking today, I try to keep the long view: steady, honest service compounds.</p><ul class="tl-tags"><li>Long-term relationships</li><li>Trust over transactions</li><li>5.5M AED e-commerce built from zero</li></ul></div></div></div></li></ol></li><li class="tl-group" id="tl-progressive"><div class="tl-g-head"><span class="tl-badge" aria-hidden="true"></span><span class="eyebrow">03 / 03</span><h3>Be Progressive</h3><p>Learning fast, and putting it to work the same week.</p></div><ol class="tl-items"><li class="tl-item open"><button class="tl-q" type="button" aria-expanded="true"><span class="tl-t">Harnessing Knowledge</span><span class="tl-s">A career rebuilt more than once, always by learning first.</span><span class="tl-pm" aria-hidden="true">+</span></button><div class="tl-a"><div><div class="in"><p>From a technical diploma to retail leadership, e-commerce and banking, each move began with not knowing enough. In 2026 alone I completed 12 LinkedIn Learning courses across customer retention, financial risk, business writing, Excel and Power BI, including NASBA CPE and PMI PDU accredited programs.</p><ul class="tl-tags"><li>12 courses in 2026</li><li>NASBA CPE & PMI PDU</li><li>Customer retention · Financial risk</li></ul></div></div></div></li><li class="tl-item"><button class="tl-q" type="button" aria-expanded="false"><span class="tl-t">Digital Drive: Learning AI</span><span class="tl-s">Using data and AI to work faster and stay current.</span><span class="tl-pm" aria-hidden="true">+</span></button><div class="tl-a"><div><div class="in"><p>I use Excel (XLOOKUP, PivotTables), Power BI and AI tools every week to turn daily work into clear trackers, dashboards and guides. Recent learning includes Claude Code 101, AI Model Basics and Using Data Effectively and Reliably with AI Analytics, and I apply each one to real tasks for my team.</p><ul class="tl-tags"><li>AI prompting & Claude Code</li><li>Power BI & Excel</li><li>Data with AI analytics</li></ul></div></div></div></li></ol></li></ol>
+      </div>
     </div>
   </section>
 
@@ -367,6 +434,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   rv.forEach(function(e){ var s = [].filter.call(e.parentNode.children, function(c){ return c.classList.contains('rv'); }); e.style.setProperty('--d', (s.indexOf(e)*90)+'ms'); });
   var io = new IntersectionObserver(function(en){ en.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {threshold:.15});
   rv.forEach(function(e){ io.observe(e); });
+})();
+</script>
+
+<script>
+(function(){
+  var list=document.getElementById('tl-list'); if(!list) return;
+  var items=[].slice.call(list.querySelectorAll('.tl-item')), groups=[].slice.call(list.querySelectorAll('.tl-group'));
+  var rail=[].slice.call(document.querySelectorAll('.tl-rail a')), fill=document.getElementById('tl-fill'), xp=document.getElementById('tl-xp');
+  function set(it,o){ it.classList.toggle('open',o); it.querySelector('.tl-q').setAttribute('aria-expanded',o?'true':'false'); }
+  items.forEach(function(it){ it.querySelector('.tl-q').addEventListener('click',function(){ set(it,!it.classList.contains('open')); sync(); }); });
+  function sync(){ var all=items.every(function(i){return i.classList.contains('open')}); xp.textContent=all?'Collapse all':'Expand all'; }
+  xp.addEventListener('click',function(){ var all=items.every(function(i){return i.classList.contains('open')}); items.forEach(function(i){set(i,!all)}); sync(); });
+  sync();
+  var raf=null;
+  function tick(){ raf=null;
+    var r=list.getBoundingClientRect(), line=window.innerHeight*0.55;
+    var h=Math.max(0,Math.min(r.height-16,line-r.top)); fill.style.height=h+'px';
+    var act=0;
+    groups.forEach(function(g,i){ var lit=g.getBoundingClientRect().top<line; g.classList.toggle('lit',lit); if(lit) act=i; });
+    items.forEach(function(it){ it.classList.toggle('lit', it.getBoundingClientRect().top+26<line); });
+    rail.forEach(function(a,i){ a.classList.toggle('on',i===act); });
+    if (act!==last){ last=act; var rr=rail[act].parentNode; if (rr.scrollWidth>rr.clientWidth){ rr.scrollTo({left:rail[act].offsetLeft-16,behavior:'smooth'}); } }
+  }
+  var last=-1;
+  function req(){ if(!raf) raf=requestAnimationFrame(tick); }
+  window.addEventListener('scroll',req,{passive:true}); window.addEventListener('resize',req); tick();
+  rail.forEach(function(a){ a.addEventListener('click',function(e){ var t=document.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault();
+    var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches; t.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'}); }); });
 })();
 </script>
 </body>
